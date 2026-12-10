@@ -3,8 +3,11 @@
 # denoland/deno:debian: /usr/bin/deno, a deno user, tini); the default is the
 # public image.
 ARG DENO_BASE=denoland/deno:debian-2.9.7
+# The Node stage runs on our node-26, not a registry image; basewarden passes
+# this from the catalogue entry's BuildArgs.
+ARG NODE_BASE=basewarden-node-26:basewarden
 
-FROM node:26-bookworm-slim AS install
+FROM ${NODE_BASE} AS install
 USER node
 WORKDIR /app
 
